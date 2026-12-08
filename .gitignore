@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+data/
+checkpoints/
+reports/
+*.pt
+.DS_Store
+.vscode/
