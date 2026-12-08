@@ -46,6 +46,7 @@ def main() -> None:
     con = duckdb.connect()
 
     speakers = {}
+    characters = set()
     for split, paths in files.items():
         source = f"read_parquet({sql_list(paths)})"
 
@@ -74,11 +75,22 @@ def main() -> None:
         """, [accent]).fetchall()
         speakers[split] = {r[0] for r in rows}
 
-    # 4. speaker overlap between splits
+        # 4. every character used in Indian transcripts
+        texts = con.execute(f"""
+            SELECT transcription FROM {source} WHERE upper(accent) = ?
+        """, [accent]).fetchall()
+        for (text,) in texts:
+            characters.update(text)
+
+    # 5. speaker overlap between splits
     print("\n=== Indian speaker overlap ===")
     print("train & valid:", len(speakers["train"] & speakers["valid"]))
     print("train & test :", len(speakers["train"] & speakers["test"]))
     print("valid & test :", len(speakers["valid"] & speakers["test"]))
+
+    print("\n=== characters in Indian transcripts ===")
+    print(sorted(characters))
+
 
 
 if __name__ == "__main__":
