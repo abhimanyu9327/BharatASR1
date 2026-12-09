@@ -7,33 +7,9 @@ import io
 
 import duckdb
 import soundfile as sf
-from huggingface_hub import hf_hub_download
+from bharatasr.data.hub import download_shards, sql_list
 
 from bharatasr.data.config import load_config
-
-
-def download_shards(config: dict) -> dict[str, list[str]]:
-    """Download the shards listed in the config; return local paths per split."""
-    dataset = config["dataset"]
-    files = {}
-    for split, shard_names in dataset["shards"].items():
-        files[split] = [
-            hf_hub_download(
-                repo_id=dataset["id"],
-                filename=name,
-                repo_type="dataset",
-                revision=dataset["revision"],
-                local_dir=config["paths"]["raw_dir"],
-            )
-            for name in shard_names
-        ]
-    return files
-
-
-def sql_list(paths: list[str]) -> str:
-    """['a.parquet', 'b.parquet'] -> "['a.parquet', 'b.parquet']" for DuckDB."""
-    return "[" + ", ".join(f"'{p}'" for p in paths) + "]"
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)

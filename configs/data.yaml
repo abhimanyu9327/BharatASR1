@@ -18,6 +18,7 @@ dataset:
 paths:
   raw_dir: data/raw/accented_english
   report_dir: reports
-
+  audio_dir: data/processed/audio
+  manifest_path: data/manifest.parquet
 audio:
   sample_rate: 16000
