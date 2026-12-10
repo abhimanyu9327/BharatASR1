@@ -20,5 +20,10 @@ paths:
   report_dir: reports
   audio_dir: data/processed/audio
   manifest_path: data/manifest.parquet
+  split_dir: data/splits
+
+split:
+  val_fraction: 0.2
+  seed: 42
 audio:
   sample_rate: 16000
