@@ -12,6 +12,7 @@ dependencies = [
     "soundfile>=0.12",
     "transformers>=4.40",
     "pyarrow>=17.0",
+    "torch>=2.2",
 ]
 
 [project.optional-dependencies]
