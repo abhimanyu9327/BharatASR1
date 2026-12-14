@@ -85,10 +85,5 @@ class CTCVocabulary:
             raise ValueError(f"unsupported character in transcript: {error}") from error
 
     def decode_tokens(self, token_ids: list[int]) -> str:
-        """Map already-collapsed token ids back to uppercase text."""
-        pieces = []
-        for token_id in token_ids:
-            if token_id not in self.id_to_char:
-                raise ValueError(f"token id {token_id} is not in the vocabulary")
-            pieces.append(self.id_to_char[token_id])
-        return "".join(pieces).strip()
+        """Map collapsed token ids back to text; ids with no character (<s>, </s>, <unk>) are skipped."""
+        return "".join(self.id_to_char.get(token_id, "") for token_id in token_ids).strip()

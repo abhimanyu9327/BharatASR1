@@ -67,3 +67,7 @@ def test_vocabulary_from_tokenizer_rejects_missing_characters():
     vocab = {"<pad>": 0, "<s>": 1, "</s>": 2, "<unk>": 3, "|": 4, "A": 5}
     with pytest.raises(ValueError, match="missing characters"):
         CTCVocabulary.from_tokenizer(FakeTokenizer(vocab))
+
+def test_decode_skips_special_tokens(vocabulary):
+    h, i = vocabulary.char_to_id["H"], vocabulary.char_to_id["I"]
+    assert vocabulary.decode_tokens([h, 3, i]) == "HI"
