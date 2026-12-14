@@ -1,0 +1,3 @@
+paths:
+  audio_dir: data/processed/audio
+  split_dir: data/smoke_splits
