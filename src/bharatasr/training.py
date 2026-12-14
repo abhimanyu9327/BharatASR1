@@ -35,6 +35,7 @@ def load_model(model_id: str, revision: str) -> Wav2Vec2ForCTC:
     model = Wav2Vec2ForCTC.from_pretrained(model_id, revision=revision)
     model.config.ctc_loss_reduction = "mean"
     model.freeze_feature_encoder()
+    model.wav2vec2.masked_spec_embed.data.uniform_()
     return model
 
 
